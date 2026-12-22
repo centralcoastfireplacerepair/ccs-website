@@ -50,7 +50,7 @@ def header(home=False):
     p = "" if home else "index.html"
     return f"""<header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="index.html" aria-label="Central Coast Fireplace Repair home"><img src="images/logo-name.svg" alt="Central Coast Fireplace Repair" width="987" height="136"></a>
+    <a class="brand" href="index.html" aria-label="Central Coast Fireplace Repair home"><img src="images/logo-name.svg" alt="Central Coast Fireplace Repair" width="1689" height="136"></a>
     <div class="header-actions">
       <a class="btn btn-primary header-cta-mobile" href="request-service.html">Request Service</a>
       <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
@@ -74,7 +74,7 @@ FOOTER = f"""</main>
   <div class="wrap">
     <div class="footer-grid">
       <div>
-        <img src="images/logo-name-dark.svg" alt="Central Coast Fireplace Repair" width="987" height="136">
+        <img src="images/logo-name-dark.svg" alt="Central Coast Fireplace Repair" width="1689" height="136">
         <p>Gas fireplace service, maintenance and repair from Santa Cruz to Carmel since 2015.</p>
         <p>Licensed contractor &middot; Lic #1068548 &middot; Bonded and insured</p>
       </div>
@@ -112,12 +112,12 @@ FOOTER = f"""</main>
 
 def booking_panel():
     return f"""<div class="booking-panel">
-  <div class="month"><small>NOW BOOKING</small><b data-booking-month>{MONTH}</b></div>
-  <p>We're looking forward to working with you. Appointments are currently being scheduled for <span data-booking-month>{MONTH}</span>. Send us a text or fill out our booking form, and we'll reply with available times in your area.</p>
+  <p class="booking-line">Now booking in <span data-booking-month>{MONTH}</span>.</p>
+  <p>We're looking forward to working with you. Send us a text or fill out our booking form, and we'll reply with available times in your area.</p>
 </div>"""
 
 
-AREAS = ["Santa Cruz", "Capitola", "Soquel", "Aptos", "La Selva Beach", "Watsonville", "Aromas", "Prunedale", "Salinas", "Marina", "Seaside", "Monterey", "Pacific Grove", "Pebble Beach", "Carmel-by-the-Sea"]
+AREAS = ["Santa Cruz", "Scotts Valley", "Capitola", "Soquel", "Aptos", "La Selva Beach", "Watsonville", "Aromas", "Prunedale", "Salinas", "Marina", "Seaside", "Monterey", "Pacific Grove", "Pebble Beach", "Carmel-by-the-Sea"]
 BRANDS = ["Archgard", "Avalon", "Empire", "Fireplace Xtrordinair", "Heat &amp; Glo", "Heatilator", "J&oslash;tul", "Kingsman", "Kozy Heat", "Lennox", "Lopi", "Majestic", "Marquis", "Mendota", "Monessen", "Montigo", "Napoleon", "Quadra-Fire", "Regency", "Superior", "Town &amp; Country", "Travis Industries", "Valor", "Vermont Castings"]
 
 FAQS = [
@@ -172,7 +172,7 @@ def home():
     <div>
       <div class="eyebrow">CENTRAL COAST FIREPLACE REPAIR</div>
       <h1>Your gas fireplace, in expert hands.</h1>
-      <p class="lead">Annual service, maintenance and repair for gas fireplaces, inserts and stoves, performed personally by a licensed specialist who has worked in the fireplace industry since he was 18.</p>
+      <p class="lead">Annual service, maintenance and repair for gas fireplaces, inserts and stoves, performed personally by a licensed specialist who has worked in the fireplace industry for over 25 years.</p>
       <div class="btn-row">
         <a class="btn btn-primary" href="request-service.html">Request Service</a>
         <a class="btn btn-secondary" href="what-we-service.html">What We Service</a>
@@ -238,7 +238,7 @@ def home():
         <p>Wood-burning or pellet appliances, outdoor fireplaces and fire features, or log sets (open fireplaces with a mesh screen or bifold glass doors). We also do not install fireplaces.</p>
       </div>
     </div>
-    <p style="margin-top:22px"><a href="what-we-service.html">See examples of what we do and don't service &rarr;</a></p>
+    <p class="see-examples"><a href="what-we-service.html">See examples of what we do and don't service &rarr;</a></p>
   </div>
 </section>
 
@@ -262,7 +262,7 @@ def home():
     </div>
     <div class="why-grid">
       <div class="why-item"><h3>One specialist, every visit.</h3><p>Nic Littlejohn personally performs every appointment. No subcontractors, no rotating crews.</p></div>
-      <div class="why-item"><h3>A career spent on fireplaces.</h3><p>Nic has worked in the fireplace industry since he was 18, and service has been his focus for most of that time.</p></div>
+      <div class="why-item"><h3>A career spent on fireplaces.</h3><p>Nic has worked in the fireplace industry for over 25 years, starting when he was 18, and service has been his focus for most of that time.</p></div>
       <div class="why-item"><h3>Licensed, bonded and insured.</h3><p>Nic Littlejohn is a licensed contractor (Lic #1068548), bonded and insured.</p></div>
       <div class="why-item"><h3>Clear communication.</h3><p>You'll know what to expect before we arrive, and you'll get a written invoice with any recommendations afterward.</p></div>
     </div>
@@ -309,7 +309,7 @@ def home():
       <p class="lead">We serve homeowners along the coast, including:</p>
     </div>
     <ul class="areas">{areas}</ul>
-    <p class="note">We do not currently serve Hollister, Gilroy or the San Lorenzo Valley.</p>
+    <p class="note"><strong>We do not service Hollister or Gilroy.</strong></p>
   </div>
 </section>
 
@@ -387,15 +387,14 @@ def request():
   <div class="wrap">
     <div class="eyebrow">REQUEST SERVICE</div>
     <h1>Request service</h1>
-    <p class="lead">We're looking forward to working with you. Reach out whichever way is easiest, and we'll reply with available appointment times in your area.</p>
-    {booking_panel()}
+    <p class="lead"><strong class="booking-now">Now booking in <span data-booking-month>{MONTH}</span>.</strong> We're looking forward to working with you.</p>
   </div>
 </section>
 <section class="section" style="padding-top:24px">
   <div class="wrap">
     <div class="options">
       <div class="option"><h3>Send a text</h3><p>The fastest way to reach us. Include your name, address and a photo of your fireplace if you can.</p><a class="btn btn-primary" href="{SMS}">Text {PHONE}</a></div>
-      <div class="option"><h3>Send an email</h3><p>Write to us anytime and we'll get back to you.</p><a class="btn btn-primary" href="mailto:{EMAIL}">Email Us</a><p class="note" style="margin:12px 0 0;flex-grow:0;text-align:center">{EMAIL}</p></div>
+      <div class="option"><h3>Send an email</h3><p>Write to us anytime at {EMAIL} and we'll get back to you.</p><a class="btn btn-primary" href="mailto:{EMAIL}">Email Us</a></div>
       <div class="option"><h3>Fill out our booking form</h3><p>Tell us about your fireplace and when works best for you.</p><a class="btn btn-primary" href="{FORM}">Open Booking Form</a></div>
     </div>
     <p class="note" style="margin-top:28px">Before you reach out, please note that we service gas fireplaces, inserts and stoves only, from Santa Cruz to Carmel. <a href="what-we-service.html">See what we service</a>.</p>
