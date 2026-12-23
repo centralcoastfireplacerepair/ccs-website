@@ -179,7 +179,7 @@ def home():
       </div>
       <p class="trust-line">Serving homeowners from Santa Cruz to Carmel since 2015.</p>
     </div>
-    <div class="hero-img"><img src="images/hero-gas-insert.jpg" alt="A gas fireplace insert burning behind glass in a stone wall" width="1600" height="1067" fetchpriority="high"></div>
+    <div class="hero-img"><img src="images/hero-gas-insert.jpg" alt="A gas fireplace insert with a black surround set in a marble tile wall" width="1600" height="1067" fetchpriority="high"></div>
   </div>
 </section>
 
