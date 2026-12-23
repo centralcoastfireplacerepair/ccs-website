@@ -309,7 +309,7 @@ def home():
       <p class="lead">We serve homeowners along the coast, including:</p>
     </div>
     <ul class="areas">{areas}</ul>
-    <p class="note"><strong>We do not service Hollister or Gilroy.</strong></p>
+    <p class="note"><strong>We do not service Hollister, Gilroy or the San Lorenzo Valley.</strong></p>
   </div>
 </section>
 
