@@ -394,7 +394,7 @@ TOWNS = [
     ("aptos", "Aptos", "APTOS",
      "Gas fireplace service and repair in Aptos",
      "Annual service, maintenance and repair for gas fireplaces, inserts and stoves in Aptos, from Rio Del Mar and Seascape to the Aptos hills.",
-     ["Aptos is one of the communities we serve most, and a gas fireplace here often gets steady use through the cool, damp months. A yearly service keeps it lighting reliably, burning cleanly and running quietly, and lets us catch worn parts before they leave you without a fire.",
+     ["A gas fireplace in Aptos often gets steady use through the cool, damp months. A yearly service keeps it lighting reliably, burning cleanly and running quietly, and lets us catch worn parts before they leave you without a fire.",
       "If your fireplace won't light, the pilot keeps going out, the fan has gotten loud or the remote has stopped working, we can find the cause and fix it. Every visit is handled personally by Nic Littlejohn, a licensed gas fireplace specialist."],
      ["La Selva Beach", "Capitola", "Watsonville"]),
     ("la-selva-beach", "La Selva Beach", "LA SELVA BEACH",
