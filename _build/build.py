@@ -87,6 +87,17 @@ FOOTER = f"""</main>
         </ul>
       </div>
       <div>
+        <h3>Service areas</h3>
+        <ul>
+          <li><a href="gas-fireplace-repair-aptos.html">Aptos</a></li>
+          <li><a href="gas-fireplace-repair-la-selva-beach.html">La Selva Beach</a></li>
+          <li><a href="gas-fireplace-repair-capitola.html">Capitola</a></li>
+          <li><a href="gas-fireplace-repair-watsonville.html">Watsonville</a></li>
+          <li><a href="gas-fireplace-repair-pebble-beach.html">Pebble Beach</a></li>
+          <li><a href="gas-fireplace-repair-pacific-grove.html">Pacific Grove</a></li>
+        </ul>
+      </div>
+      <div>
         <h3>Explore</h3>
         <ul>
           <li><a href="index.html#services">Services</a></li>
@@ -161,11 +172,11 @@ BUSINESS_SCHEMA = json.dumps({
 
 
 def home():
-    areas = "".join(f"<li>{a}</li>" for a in AREAS)
+    areas = "".join(f'<li><a href="{town_href(a)}">{a}</a></li>' if town_href(a) else f"<li>{a}</li>" for a in AREAS)
     faqs = "".join(f'<details><summary>{q}</summary><div class="answer"><p>{a}</p></div></details>' for q, a in FAQS)
     reviews = "".join(f'<blockquote class="review"><p>&ldquo;{t}&rdquo;</p><footer>{n}, Google review</footer></blockquote>' for t, n in REVIEWS)
     return head("Gas Fireplace Service &amp; Repair | Aptos to Pebble Beach",
-                "Licensed gas fireplace service and repair in Aptos, La Selva Beach, Capitola, Soquel, Pebble Beach, Pacific Grove and along the coast to Carmel.",
+                "Licensed gas fireplace service and repair in Aptos, La Selva Beach, Capitola, Watsonville, Pebble Beach, Pacific Grove and along the coast to Carmel.",
                 "") + header(home=True) + f"""
 <section class="hero">
   <div class="wrap hero-grid">
@@ -379,9 +390,152 @@ def about():
 """ + FOOTER
 
 
+TOWNS = [
+    ("aptos", "Aptos", "APTOS",
+     "Gas fireplace service and repair in Aptos",
+     "Annual service, maintenance and repair for gas fireplaces, inserts and stoves in Aptos, from Rio Del Mar and Seascape to the Aptos hills.",
+     ["Aptos is one of the communities we serve most, and a gas fireplace here often gets steady use through the cool, damp months. A yearly service keeps it lighting reliably, burning cleanly and running quietly, and lets us catch worn parts before they leave you without a fire.",
+      "If your fireplace won't light, the pilot keeps going out, the fan has gotten loud or the remote has stopped working, we can find the cause and fix it. Every visit is handled personally by Nic Littlejohn, a licensed gas fireplace specialist."],
+     ["La Selva Beach", "Capitola", "Watsonville"]),
+    ("la-selva-beach", "La Selva Beach", "LA SELVA BEACH",
+     "Gas fireplace service and repair in La Selva Beach",
+     "Gas fireplace service, maintenance and repair for La Selva Beach homes, including second homes and homes that sit empty for part of the year.",
+     ["Many La Selva Beach homeowners use their gas fireplace in bursts, on weekends or during a few weeks away from home. A fireplace that sits unused can be the one that won't light when you finally arrive, so a yearly service is the easiest way to know it's ready when you are.",
+      "We handle annual service and repairs for gas fireplaces, inserts and stoves, from cleaning and safety checks to replacing valves, pilot assemblies, thermocouples, gaskets, remotes and fans. Every visit is handled personally by Nic Littlejohn, a licensed gas fireplace specialist."],
+     ["Aptos", "Watsonville", "Capitola"]),
+    ("capitola", "Capitola", "CAPITOLA",
+     "Gas fireplace service and repair in Capitola",
+     "Annual service, maintenance and repair for gas fireplaces, inserts and stoves in Capitola, from the Village and Depot Hill to the neighborhoods above 41st Avenue.",
+     ["Whether your gas fireplace is the centerpiece of a Capitola home or a cozy insert in an older fireplace opening, it runs best with a yearly check-up. We clean it, check how it's operating and look over the parts that tend to wear, so it keeps lighting reliably season after season.",
+      "When something stops working, we repair it, from pilot and ignition problems to noisy fans and remotes that won't respond. Every visit is handled personally by Nic Littlejohn, a licensed gas fireplace specialist."],
+     ["Aptos", "La Selva Beach", "Watsonville"]),
+    ("watsonville", "Watsonville", "WATSONVILLE",
+     "Gas fireplace service and repair in Watsonville",
+     "Gas fireplace service, maintenance and repair in Watsonville, our home base, with appointments in town and in the surrounding communities.",
+     ["Watsonville is our home base, and we schedule appointments here and in the nearby communities throughout the year. If your gas fireplace, insert or stove is due for its yearly service, or it isn't lighting the way it should, we can help.",
+      "Annual service includes a full check of how your fireplace is operating, cleaning the glass and logs, vacuuming the convection chamber, checking the fan and inspecting the glass gaskets. For repairs, we replace valves, pilot assemblies, thermocouples, gaskets, remotes and fans. Every visit is handled personally by Nic Littlejohn, a licensed gas fireplace specialist."],
+     ["La Selva Beach", "Aptos", "Capitola"]),
+    ("pebble-beach", "Pebble Beach", "PEBBLE BEACH",
+     "Gas fireplace service and repair in Pebble Beach",
+     "Gas fireplace service, maintenance and repair for Pebble Beach homes, including second homes, handled personally by a licensed specialist.",
+     ["Many of the Pebble Beach homes we serve are second homes, where a fireplace may sit unused for weeks and is expected to work perfectly the moment you arrive. A yearly service keeps it ready: we clean it, check how it's operating and look over the parts that tend to wear, so there are no surprises on your first cool evening.",
+      "We also repair gas fireplaces, inserts and stoves, from pilot and ignition problems to valves, thermocouples, gaskets, remotes and fans. Every visit is handled personally by Nic Littlejohn, a licensed gas fireplace specialist. If your home is behind a gate, just send us the access details before your appointment."],
+     ["Pacific Grove", "Monterey", "Carmel-by-the-Sea"]),
+    ("pacific-grove", "Pacific Grove", "PACIFIC GROVE",
+     "Gas fireplace service and repair in Pacific Grove",
+     "Annual service, maintenance and repair for gas fireplaces, inserts and stoves in Pacific Grove homes, including second homes.",
+     ["From historic homes to newer builds, many Pacific Grove homes rely on a gas fireplace or insert on cool coastal evenings. A yearly service keeps it lighting reliably and running cleanly, and it's especially worthwhile for second homes, where a fireplace can sit unused between visits.",
+      "When something isn't working, we find the cause and fix it, from pilots that won't stay lit to loud fans and unresponsive remotes. Every visit is handled personally by Nic Littlejohn, a licensed gas fireplace specialist."],
+     ["Pebble Beach", "Monterey", "Carmel-by-the-Sea"]),
+]
+TOWN_SLUG = {name: slug for slug, name, *_ in TOWNS}
+
+
+def town_href(name):
+    return f"gas-fireplace-repair-{TOWN_SLUG[name]}.html" if name in TOWN_SLUG else None
+
+
+def town_page(slug, name, eyebrow, h1, lead, paras, nearby):
+    path = f"gas-fireplace-repair-{slug}.html"
+    near = ", ".join(f'<a href="{town_href(n)}">{n}</a>' if town_href(n) else n for n in nearby)
+    others = "".join(f'<li><a href="{town_href(n)}">{n}</a></li>' for _, n, *_ in TOWNS if n != name)
+    rev_t, rev_n = REVIEWS[0]
+    faqs = [
+        (f"Do you service gas fireplaces in {name}?", f"Yes. We provide annual service and repairs for gas fireplaces, inserts and stoves sealed behind glass in {name}. We do not service wood-burning or pellet appliances, outdoor fireplaces or log sets in open fireplaces."),
+        (f"How far out are you booking in {name}?", f"We're currently booking appointments in <span data-booking-month>{MONTH}</span>. Text or email us and we'll reply with available times in your area."),
+        ("How often should a gas fireplace be serviced?", "Once a year. Annual service keeps your fireplace running safely and at its best, and lets us spot anything that needs attention."),
+        ("How do I pay?", "Payment is collected at the end of your appointment by cash, check or credit card."),
+    ]
+    import re
+    faq_html = "".join(f'<details><summary>{q}</summary><div class="answer"><p>{a}</p></div></details>' for q, a in faqs)
+    schema = json.dumps({"@context": "https://schema.org", "@graph": [
+        {"@type": "Service", "name": f"Gas fireplace service and repair in {name}, CA",
+         "serviceType": "Gas fireplace service, maintenance and repair",
+         "areaServed": {"@type": "City", "name": f"{name}, CA"},
+         "provider": {"@type": "HVACBusiness", "name": "Central Coast Fireplace Repair", "url": SITE, "telephone": "+1-831-515-2450"},
+         "url": f"{SITE}/{path}"},
+        {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": re.sub("<[^>]+>", "", a)}} for q, a in faqs]},
+    ]})
+    return head(f"Gas Fireplace Repair &amp; Service in {name}, CA | Central Coast Fireplace Repair",
+                f"Gas fireplace service, maintenance and repair in {name}, CA. Annual service and repairs for gas fireplaces, inserts and stoves by a licensed specialist.",
+                path) + header() + f"""
+<section class="page-head">
+  <div class="wrap">
+    <div class="eyebrow">{eyebrow}</div>
+    <h1>{h1}</h1>
+    <p class="lead">{lead}</p>
+    <div class="btn-row"><a class="btn btn-primary" href="request-service.html">Request Service</a><a class="btn btn-secondary" href="{SMS}">Text {PHONE}</a></div>
+  </div>
+</section>
+<section class="section" style="padding-top:24px">
+  <div class="wrap">
+    <div class="town-copy">{"".join(f"<p>{x}</p>" for x in paras)}</div>
+    <div class="two-col" style="margin-top:36px">
+      <div class="card">
+        <h3>Annual service and maintenance</h3>
+        <ul>
+          <li>A full check of how your fireplace, insert or stove is operating</li>
+          <li>Cleaning the glass and logs</li>
+          <li>Vacuuming the convection chamber</li>
+          <li>Checking the fan, including whether it is running at a normal noise level</li>
+          <li>Inspecting the glass gaskets</li>
+          <li>A gas leak test on request</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Repairs and parts replacement</h3>
+        <ul>
+          <li>Valves</li>
+          <li>Pilot assemblies</li>
+          <li>Thermocouples</li>
+          <li>Glass gaskets</li>
+          <li>Remotes</li>
+          <li>Fans and blowers</li>
+        </ul>
+      </div>
+    </div>
+    <div class="service-split">
+      <div class="yes-no yes">
+        <h3><span class="badge yes">{CHECK}</span>We service</h3>
+        <p>Gas fireplaces, gas inserts and gas stoves sealed behind glass. <a href="what-we-service.html">See examples</a>.</p>
+      </div>
+      <div class="yes-no no">
+        <h3><span class="badge no">{CROSS}</span>We do not service</h3>
+        <p>Wood-burning or pellet appliances, outdoor fireplaces and fire features, or log sets (open fireplaces with a mesh screen or bifold glass doors).</p>
+      </div>
+    </div>
+    <p style="margin-top:28px"><strong>Brands we service</strong> include Heat &amp; Glo, Heatilator, Kozy Heat, Lennox, Lopi, Napoleon, Regency, Travis Industries, Valor and many more. If you're not sure about yours, text us a photo.</p>
+    {booking_panel()}
+  </div>
+</section>
+<section class="section alt">
+  <div class="wrap">
+    <blockquote class="review" style="max-width:760px"><p>&ldquo;{rev_t}&rdquo;</p><footer>{rev_n}, Google review</footer></blockquote>
+    <p style="margin-top:18px"><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> 5.0 from 11 <a href="{GOOGLE_REVIEWS}">Google reviews</a></p>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <div class="section-head"><h2>Questions from {name} homeowners</h2></div>
+    <div class="faq">{faq_html}</div>
+    <p style="margin-top:28px">We also serve nearby {near}, and the coast from Santa Cruz to Carmel. <a href="index.html#service-area">See our full service area</a>.</p>
+    <ul class="areas" style="margin-top:12px">{others}</ul>
+  </div>
+</section>
+<section class="section dark cta">
+  <div class="wrap">
+    <h2>Schedule gas fireplace service in {name}</h2>
+    <p class="lead">Send us a text, an email or a booking request, and we'll reply with available appointment times.</p>
+    <div class="btn-row"><a class="btn btn-primary" href="request-service.html">Request Service</a><a class="btn btn-light" href="{SMS}">Text {PHONE}</a></div>
+  </div>
+</section>
+<script type="application/ld+json">{schema}</script>
+""" + FOOTER
+
+
 def request():
     return head("Request Gas Fireplace Service | Central Coast Fireplace Repair",
-                "Text, email or fill out our booking form to schedule gas fireplace service in Aptos, La Selva Beach, Capitola, Soquel, Pebble Beach and Pacific Grove.",
+                "Text, email or fill out our booking form to schedule gas fireplace service in Aptos, La Selva Beach, Capitola, Watsonville, Pebble Beach and Pacific Grove.",
                 "request-service.html") + header() + f"""
 <section class="page-head">
   <div class="wrap">
@@ -474,10 +628,12 @@ def not_found():
 PAGES = {"index.html": home, "about.html": about, "request-service.html": request, "what-we-service.html": what, "thank-you.html": thanks, "404.html": not_found}
 for name, fn in PAGES.items():
     open(os.path.join(ROOT, name), "w").write(fn())
+for _t in TOWNS:
+    open(os.path.join(ROOT, f"gas-fireplace-repair-{_t[0]}.html"), "w").write(town_page(*_t))
 
 open(os.path.join(ROOT, "sitemap.xml"), "w").write(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-    + "".join(f"  <url><loc>{SITE}/{p}</loc></url>\n" for p in ["", "what-we-service.html", "about.html", "request-service.html"])
+    + "".join(f"  <url><loc>{SITE}/{p}</loc></url>\n" for p in ["", "what-we-service.html", "about.html", "request-service.html"] + [f"gas-fireplace-repair-{x[0]}.html" for x in TOWNS])
     + "</urlset>\n")
 open(os.path.join(ROOT, "robots.txt"), "w").write(f"User-agent: *\nDisallow: /thank-you.html\nSitemap: {SITE}/sitemap.xml\n")
-print("built", ", ".join(PAGES))
+print("built", ", ".join(PAGES), "+", len(TOWNS), "town pages")
