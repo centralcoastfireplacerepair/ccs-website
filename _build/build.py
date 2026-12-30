@@ -123,7 +123,7 @@ FOOTER = f"""</main>
 
 def booking_panel():
     return f"""<div class="booking-panel">
-  <p class="booking-line">Now booking in <span data-booking-month>{MONTH}</span>.</p>
+  <p class="booking-line">We're currently booking in <span data-booking-month>{MONTH}</span>.</p>
   <p>We're looking forward to working with you. Send us a text or fill out our booking form, and we'll reply with available times in your area.</p>
 </div>"""
 
@@ -135,7 +135,7 @@ FAQS = [
     ("What kinds of fireplaces do you service?", "Gas fireplaces, inserts and stoves sealed behind glass. We do not service wood-burning, pellet or outdoor appliances, or log sets (open fireplaces with a mesh screen or bifold glass doors). <a href=\"what-we-service.html\">See examples</a>."),
     ("Do you install fireplaces?", "No. We focus entirely on service, maintenance and repair."),
     ("How often should a gas fireplace be serviced?", "Once a year. Annual service keeps your fireplace running safely and at its best, and lets us spot anything that needs attention so you can keep enjoying it."),
-    ("How far out are you scheduling?", f"We're currently booking appointments in <span data-booking-month>{MONTH}</span>. Text or email us and we'll reply with available times in your area."),
+    ("How far out are you scheduling?", f"We're currently booking appointments in <span data-booking-month>{MONTH}</span>. Text or email us and we'll reply with available times."),
     ("Do you work on my brand?", "Most likely. We service most major gas fireplace brands. If yours isn't listed above, text us a photo and we'll let you know."),
     ("Can you check my gas line for leaks?", "Yes, on request during your service. We test from the shutoff valve to the fireplace, and the valve must be within 3 feet of the fireplace."),
     ("How do I pay?", "Payment is collected at the end of your appointment by cash, check or credit card."),
@@ -442,7 +442,7 @@ def town_page(slug, name, eyebrow, h1, lead, paras, nearby):
     rev_t, rev_n = REVIEWS[0]
     faqs = [
         (f"Do you service gas fireplaces in {name}?", f"Yes. We provide annual service and repairs for gas fireplaces, inserts and stoves sealed behind glass in {name}. We do not service wood-burning or pellet appliances, outdoor fireplaces or log sets in open fireplaces."),
-        (f"How far out are you booking in {name}?", f"We're currently booking appointments in <span data-booking-month>{MONTH}</span>. Text or email us and we'll reply with available times in your area."),
+        (f"How far out are you booking in {name}?", f"We're currently booking appointments in <span data-booking-month>{MONTH}</span>. Text or email us and we'll reply with available times."),
         ("How often should a gas fireplace be serviced?", "Once a year. Annual service keeps your fireplace running safely and at its best, and lets us spot anything that needs attention."),
         ("How do I pay?", "Payment is collected at the end of your appointment by cash, check or credit card."),
     ]
@@ -541,7 +541,7 @@ def request():
   <div class="wrap">
     <div class="eyebrow">REQUEST SERVICE</div>
     <h1>Request service</h1>
-    <p class="lead"><strong class="booking-now">Now booking in <span data-booking-month>{MONTH}</span>.</strong> We're looking forward to working with you.</p>
+    <p class="lead"><strong class="booking-now">We're currently booking in <span data-booking-month>{MONTH}</span>.</strong> We're looking forward to working with you.</p>
   </div>
 </section>
 <section class="section" style="padding-top:24px">
