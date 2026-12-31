@@ -111,7 +111,7 @@ FOOTER = f"""</main>
     </div>
     <div class="footer-bottom">
       <span>&copy; 2027 Central Coast Fireplace Repair</span>
-      <span><a href="{GOOGLE_REVIEWS}">Google reviews</a> &middot; <a href="{YELP}">Yelp reviews</a></span>
+      <span><a href="{GOOGLE_REVIEWS}">Google reviews</a> &middot; <a href="{YELP}">Yelp reviews</a> &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="sms-terms.html">SMS Terms</a></span>
     </div>
   </div>
 </footer>
@@ -625,15 +625,96 @@ def not_found():
 """ + FOOTER
 
 
-PAGES = {"index.html": home, "about.html": about, "request-service.html": request, "what-we-service.html": what, "thank-you.html": thanks, "404.html": not_found}
+LEGAL_STYLE = 'style="max-width:760px"'
+
+
+def legal_page(slug, title, desc, h1, body):
+    return head(f"{title} | Central Coast Fireplace Repair", desc, slug) + header() + f"""
+<section class="page-head">
+  <div class="wrap">
+    <div class="eyebrow">LEGAL</div>
+    <h1>{h1}</h1>
+    <p class="subhead">Effective December 31, 2026</p>
+  </div>
+</section>
+<section class="section" style="padding-top:0">
+  <div class="wrap legal"><div {LEGAL_STYLE}>
+{body}
+  </div></div>
+</section>
+""" + FOOTER
+
+
+def privacy():
+    return legal_page("privacy.html", "Privacy Policy", "How Central Coast Fireplace Repair collects, uses and protects your information.", "Privacy Policy", f"""
+    <p class="lead" style="color:inherit">Central Coast Fireplace Repair ("we," "us") respects your privacy. This policy explains what information we collect when you contact us, book an appointment or use our website, and how we use it.</p>
+    <h3>Information we collect</h3>
+    <ul>
+      <li>Contact details you give us: your name, phone number, email address and service address.</li>
+      <li>Appointment details: information about your fireplace, the service you need, gate codes or entry notes, and notes from our visits.</li>
+      <li>Messages: texts, voicemails and emails you send us.</li>
+      <li>Signed service agreements and waivers.</li>
+      <li>Payment records. Card payments are processed by our payment provider; we do not store your full card number.</li>
+      <li>Photos of your fireplace, taken during service when needed for repairs, estimates or parts orders.</li>
+    </ul>
+    <h3>How we use it</h3>
+    <ul>
+      <li>To schedule, confirm and remind you about appointments.</li>
+      <li>To provide service, order parts, prepare estimates and send invoices.</li>
+      <li>To answer your questions and keep a service history for your fireplace.</li>
+      <li>To send seasonal service reminders, if you are a customer.</li>
+    </ul>
+    <h3>How we share it</h3>
+    <p>We do not sell or rent your personal information. We share it only with the companies that help us run our business (for example, our scheduling, reminder, texting, e-signature and payment services), only as needed to provide our service, or when required by law. We may share photos of our work only with your permission, and never your address.</p>
+    <h3>Text messages</h3>
+    <p>Mobile phone numbers and text messaging consent are never shared with third parties for marketing purposes. See our <a href="sms-terms.html">SMS Terms</a> for details.</p>
+    <h3>Your choices</h3>
+    <p>You can ask us to update or delete your contact information at any time, unless we need to keep a record for an open appointment, invoice or legal reason. You can stop text messages by replying STOP.</p>
+    <h3>Website</h3>
+    <p>Our website does not require an account. We do not use analytics, advertising or tracking cookies.</p>
+    <h3>Contact us</h3>
+    <p>Central Coast Fireplace Repair<br>PO Box 1782, Watsonville, CA 95077<br>Text: <a href="{SMS}">{PHONE}</a><br>Email: <a href="mailto:{EMAIL}">{EMAIL}</a></p>""")
+
+
+def sms_terms():
+    return legal_page("sms-terms.html", "SMS Terms", "Text messaging terms for Central Coast Fireplace Repair: what we text about, how often, and how to opt out.", "SMS Terms", f"""
+    <h3>What we text you about</h3>
+    <p>When you text us or give us your mobile number, you agree to receive text messages from Central Coast Fireplace Repair about your service. That includes replies to your questions, appointment offers, booking confirmations, appointment reminders, links to sign service agreements, invoices and seasonal service reminders. We do not send promotional texts.</p>
+    <h3>How often</h3>
+    <p>Message frequency varies with your appointments and questions.</p>
+    <h3>Cost</h3>
+    <p>Message and data rates may apply.</p>
+    <h3>How to stop</h3>
+    <p>Reply STOP to any message to stop receiving texts. You'll get one message confirming you've been unsubscribed. To start again, text START to <a href="{SMS}">{PHONE}</a>.</p>
+    <h3>Help</h3>
+    <p>Reply HELP for help, or text us at <a href="{SMS}">{PHONE}</a>.</p>
+    <h3>Privacy</h3>
+    <p>Mobile phone numbers and text messaging consent are never shared with third parties for marketing purposes. See our <a href="privacy.html">Privacy Policy</a>.</p>
+    <p>Carriers are not liable for delayed or undelivered messages.</p>""")
+
+
+def redirect(to):
+    return f"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Moved</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="{SITE}/{to}">
+<meta http-equiv="refresh" content="0; url=/{to}">
+<script>location.replace("/{to}");</script>
+</head><body><p>This page has moved to <a href="/{to}">{SITE}/{to}</a>.</p></body></html>
+"""
+
+
+PAGES = {"index.html": home, "about.html": about, "request-service.html": request, "what-we-service.html": what, "thank-you.html": thanks, "404.html": not_found, "privacy.html": privacy, "sms-terms.html": sms_terms}
 for name, fn in PAGES.items():
     open(os.path.join(ROOT, name), "w").write(fn())
+os.makedirs(os.path.join(ROOT, "terms-and-conditions-page"), exist_ok=True)
+open(os.path.join(ROOT, "terms-and-conditions-page", "index.html"), "w").write(redirect("sms-terms.html"))
 for _t in TOWNS:
     open(os.path.join(ROOT, f"gas-fireplace-repair-{_t[0]}.html"), "w").write(town_page(*_t))
 
 open(os.path.join(ROOT, "sitemap.xml"), "w").write(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-    + "".join(f"  <url><loc>{SITE}/{p}</loc></url>\n" for p in ["", "what-we-service.html", "about.html", "request-service.html"] + [f"gas-fireplace-repair-{x[0]}.html" for x in TOWNS])
+    + "".join(f"  <url><loc>{SITE}/{p}</loc></url>\n" for p in ["", "what-we-service.html", "about.html", "request-service.html", "privacy.html", "sms-terms.html"] + [f"gas-fireplace-repair-{x[0]}.html" for x in TOWNS])
     + "</urlset>\n")
 open(os.path.join(ROOT, "robots.txt"), "w").write(f"User-agent: *\nDisallow: /thank-you.html\nSitemap: {SITE}/sitemap.xml\n")
 print("built", ", ".join(PAGES), "+", len(TOWNS), "town pages")
